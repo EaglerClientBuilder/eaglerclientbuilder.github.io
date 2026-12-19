@@ -1,116 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EaglerX Builder</title>
+<meta charset="UTF-8"><title>EaglerX Builder</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#121417;color:#e6edf3;font-size:13px}
-header,.c{background:#1b1f24;border:1px solid #2c323b;border-radius:6px;padding:12px;margin-bottom:12px}
-header{border-radius:0;border-width:0 0 1px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 16px}
-.w{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:0 16px;max-width:1280px;margin:auto}
-@media(max-width:800px){.w{grid-template-columns:1fr}}
-h2{margin:0 0 8px;font-size:14px;border-bottom:1px solid #2c323b;padding-bottom:4px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.f{margin-bottom:8px}
-label{display:block;font-size:11px;color:#8b949e;margin-bottom:2px}
-input[type=text]{width:100%;background:#0d1117;border:1px solid #2c323b;color:#e6edf3;padding:5px 7px;border-radius:4px}
-input[type=color]{width:100%;height:28px;background:#0d1117;border:1px solid #2c323b;border-radius:4px;padding:1px}
-.chk{display:flex;align-items:center;gap:6px;margin-bottom:6px}
-.row{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:5px;margin-bottom:5px;align-items:center}
-button{background:#21262d;color:#e6edf3;border:1px solid #2c323b;padding:5px 9px;border-radius:4px;cursor:pointer}
-button.p{background:#3fb950;color:#000;border:0;font-weight:600}
-pre{background:#0d1117;border:1px solid #2c323b;border-radius:4px;padding:8px;overflow:auto;font-size:11px;color:#79c0ff;max-height:320px;margin:0}
-#pv{border:1px solid #2c323b;border-radius:5px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;background-size:cover;background-position:center;margin-bottom:10px;text-align:center;padding:8px}
-.pb{width:60%;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin-top:8px}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#121417;color:#e6edf3;font-size:13px}header,.c{background:#1b1f24;border:1px solid #2c323b;border-radius:6px;padding:12px;margin-bottom:12px}header{border-radius:0;border-width:0 0 1px;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}.w{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;padding:0 16px;max-width:1200px;margin:auto}h2{margin:0 0 8px;font-size:14px;border-bottom:1px solid #2c323b;padding-bottom:4px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.f{margin-bottom:8px}label{display:block;font-size:11px;color:#8b949e;margin-bottom:2px}input[type=text]{width:100%;background:#0d1117;border:1px solid #2c323b;color:#e6edf3;padding:5px;border-radius:4px}input[type=color]{width:100%;height:28px;background:#0d1117;border:1px solid #2c323b;border-radius:4px}.chk{display:flex;align-items:center;gap:6px;margin-bottom:6px}.row{display:grid;grid-template-columns:1fr 1.3fr auto auto;gap:5px;margin-bottom:5px;align-items:center}button{background:#21262d;color:#e6edf3;border:1px solid #2c323b;padding:5px 9px;border-radius:4px;cursor:pointer}button.p{background:#3fb950;color:#000;border:0;font-weight:600}pre{background:#0d1117;border:1px solid #2c323b;border-radius:4px;padding:8px;overflow:auto;font-size:11px;color:#79c0ff;max-height:300px;margin:0}#pv{border:1px solid #2c323b;border-radius:5px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;background-size:cover;background-position:center;margin-bottom:10px;text-align:center}.pb{width:60%;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin-top:8px}
 </style>
 </head>
 <body>
-<header>
-  <b>EaglercraftX Visual Rebrander</b>
-  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-    <input type="file" id="fH" accept=".html,.htm" hidden>
-    <button onclick="fH.click()">1. Load Base .html</button>
-    <span id="st" style="font-size:11px;color:#8b949e">No file</span>
-    <button class="p" onclick="dl()">2. Download .html</button>
-  </div>
-</header>
+<header><b>EaglerX Rebrander</b><div style="display:flex;gap:6px;align-items:center"><input type="file" id="fH" accept=".html,.htm" hidden><button id="bL">1. Load Base .html</button><span id="st" style="font-size:11px;color:#8b949e">No file</span><button class="p" id="bD">2. Download .html</button></div></header>
 <div class="w">
-  <div>
-    <div class="c">
-      <h2>Branding &amp; Paths</h2>
-      <div class="g2">
-        <div class="f"><label>Tab Title</label><input type="text" id="t" value="Custom Client 1.8.8" oninput="up()"></div>
-        <div class="f"><label>Container ID</label><input type="text" id="c" value="game_frame" oninput="up()"></div>
-        <div class="f"><label>Assets URI</label><input type="text" id="a" value="assets.epk" oninput="up()"></div>
-        <div class="f"><label>Locales URI</label><input type="text" id="l" value="lang/" oninput="up()"></div>
-      </div>
-      <div class="f"><label>Favicon Image</label><input type="file" id="fI" accept="image/*"></div>
-    </div>
-    <div class="c">
-      <h2>Loading Screen &amp; Splash</h2>
-      <div class="chk"><input type="checkbox" id="uL" checked onchange="up()"><span>Inject Custom Loader</span></div>
-      <div class="g2">
-        <div class="f"><label>Heading</label><input type="text" id="lT" value="CUSTOM CLIENT" oninput="up()"></div>
-        <div class="f"><label>Splash Text</label><input type="text" id="lS" value="Loading assets..." oninput="up()"></div>
-      </div>
-      <div class="g3">
-        <div class="f"><label>BG Color</label><input type="color" id="lB" value="#0d1117" oninput="up()"></div>
-        <div class="f"><label>Text Color</label><input type="color" id="lC" value="#ffffff" oninput="up()"></div>
-        <div class="f"><label>Bar Color</label><input type="color" id="lA" value="#3fb950" oninput="up()"></div>
-      </div>
-      <div class="f"><label>Wallpaper Image</label><input type="file" id="fB" accept="image/*"></div>
-    </div>
-    <div class="c">
-      <h2>Toggles &amp; Auto-Join</h2>
-      <div class="g2">
-        <div class="f"><label>Auto-Join IP</label><input type="text" id="j" placeholder="wss://..." oninput="up()"></div>
-        <div class="f"><label>Worlds DB</label><input type="text" id="w" value="worlds" oninput="up()"></div>
-      </div>
-      <div class="g2">
-        <div class="chk"><input type="checkbox" id="mobs" checked onchange="up()"><span>Mobs</span></div>
-        <div class="chk"><input type="checkbox" id="dlBtn" checked onchange="up()"><span>Offline Button</span></div>
-        <div class="chk"><input type="checkbox" id="upSvc" onchange="up()"><span>Update Svc</span></div>
-        <div class="chk"><input type="checkbox" id="upDl" onchange="up()"><span>Update DL</span></div>
-        <div class="chk"><input type="checkbox" id="glErr" onchange="up()"><span>GL Errors</span></div>
-      </div>
-    </div>
-    <div class="c"><h2>Servers</h2><div id="sL"></div><button onclick="sv.push({name:'Server',addr:'wss://',hideAddr:false});rn()">+ Server</button></div>
-    <div class="c"><h2>Relays</h2><div id="rL"></div><button onclick="rl.push({addr:'wss://',comment:'Relay',primary:false});rn()">+ Relay</button></div>
-  </div>
-  <div>
-    <div class="c" style="position:sticky;top:12px">
-      <h2>Loader Preview</h2>
-      <div id="pv"><b id="pT" style="font-size:16px"></b><span id="pS" style="font-size:12px;opacity:.85"></span><div class="pb"><div id="pB" style="width:60%;height:100%"></div></div></div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Config</b><button onclick="navigator.clipboard.writeText(pre.textContent)">Copy</button></div>
-      <pre id="pre"></pre>
-    </div>
-  </div>
+<div>
+<div class="c"><h2>Branding</h2><div class="g2"><div class="f"><label>Title</label><input type="text" id="t" value="Custom Client 1.8.8"></div><div class="f"><label>Container</label><input type="text" id="c" value="game_frame"></div><div class="f"><label>Assets URI</label><input type="text" id="a" value="assets.epk"></div><div class="f"><label>Locales URI</label><input type="text" id="l" value="lang/"></div></div><div class="f"><label>Favicon</label><input type="file" id="fI" accept="image/*"></div></div>
+<div class="c"><h2>Loading Screen</h2><div class="chk"><input type="checkbox" id="uL" checked><span>Enable Custom Loader</span></div><div class="g2"><div class="f"><label>Heading</label><input type="text" id="lT" value="CUSTOM CLIENT"></div><div class="f"><label>Splash</label><input type="text" id="lS" value="Loading assets..."></div></div><div class="g3"><div class="f"><label>BG</label><input type="color" id="lB" value="#0d1117"></div><div class="f"><label>Text</label><input type="color" id="lC" value="#ffffff"></div><div class="f"><label>Bar</label><input type="color" id="lA" value="#3fb950"></div></div><div class="f"><label>Wallpaper</label><input type="file" id="fB" accept="image/*"></div></div>
+<div class="c"><h2>Options</h2><div class="g2"><div class="f"><label>Auto-Join IP</label><input type="text" id="j" placeholder="wss://..."></div><div class="f"><label>Worlds DB</label><input type="text" id="w" value="worlds"></div></div><div class="g2"><div class="chk"><input type="checkbox" id="mobs" checked><span>Mobs</span></div><div class="chk"><input type="checkbox" id="dlBtn" checked><span>Offline Btn</span></div><div class="chk"><input type="checkbox" id="upSvc"><span>Update Svc</span></div><div class="chk"><input type="checkbox" id="upDl"><span>Update DL</span></div></div></div>
+<div class="c"><h2>Servers</h2><div id="sL"></div><button id="addS">+ Server</button></div>
+<div class="c"><h2>Relays</h2><div id="rL"></div><button id="addR">+ Relay</button></div>
+</div>
+<div><div class="c" style="position:sticky;top:12px"><h2>Loader Preview</h2><div id="pv"><b id="pT"></b><span id="pS" style="font-size:12px"></span><div class="pb"><div id="pB" style="width:60%;height:100%"></div></div></div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>Config</b><button id="bC">Copy</button></div><pre id="pre"></pre></div></div>
 </div>
 <script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 let base=null,fn="index.html",ic="",bg="",sv=[{name:"Server",addr:"wss://example.com",hideAddr:false}],rl=[{addr:"wss://relay.deev.is/",comment:"lax1dude #1",primary:true}];
-const E=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const rn=()=>{
-  sL.innerHTML=sv.map((s,i)=>`<div class="row"><input type="text" value="${E(s.name)}" oninput="sv[${i}].name=this.value;up()"><input type="text" value="${E(s.addr)}" oninput="sv[${i}].addr=this.value;up()"><label class="chk" style="margin:0"><input type="checkbox" ${s.hideAddr?"checked":""} onchange="sv[${i}].hideAddr=this.checked;up()">Hide</label><button style="color:#f85149" onclick="sv.splice(${i},1);rn()">✕</button></div>`).join("");
-  rL.innerHTML=rl.map((r,i)=>`<div class="row"><input type="text" value="${E(r.addr)}" oninput="rl[${i}].addr=this.value;up()"><input type="text" value="${E(r.comment)}" oninput="rl[${i}].comment=this.value;up()"><label class="chk" style="margin:0"><input type="checkbox" ${r.primary?"checked":""} onchange="rl[${i}].primary=this.checked;up()">Pri</label><button style="color:#f85149" onclick="rl.splice(${i},1);rn()">✕</button></div>`).join("");
+function rn(){
+  $("sL").innerHTML=sv.map((s,i)=>`<div class="row"><input type="text" value="${E(s.name)}" data-t="s" data-i="${i}" data-k="name"><input type="text" value="${E(s.addr)}" data-t="s" data-i="${i}" data-k="addr"><label class="chk" style="margin:0"><input type="checkbox" ${s.hideAddr?"checked":""} data-t="s" data-i="${i}" data-k="hideAddr">Hide</label><button data-d="s" data-i="${i}">X</button></div>`).join("");
+  $("rL").innerHTML=rl.map((r,i)=>`<div class="row"><input type="text" value="${E(r.addr)}" data-t="r" data-i="${i}" data-k="addr"><input type="text" value="${E(r.comment)}" data-t="r" data-i="${i}" data-k="comment"><label class="chk" style="margin:0"><input type="checkbox" ${r.primary?"checked":""} data-t="r" data-i="${i}" data-k="primary">Pri</label><button data-d="r" data-i="${i}">X</button></div>`).join("");
   up();
-};
-const opt=()=>{const o={container:c.value||"game_frame",assetsURI:a.value||"assets.epk",localesURI:l.value||"lang/",worldsDB:w.value||"worlds",servers:sv,relays:rl,enableMobs:mobs.checked,enableDownloadOfflineButton:dlBtn.checked,allowUpdateSvc:upSvc.checked,allowUpdateDL:upDl.checked,checkGLErrors:glErr.checked};if(j.value.trim())o.joinServer=j.value.trim();return o;};
-const up=()=>{pre.textContent="window.eaglercraftXOpts = "+JSON.stringify(opt(),null,2)+";";pv.style.opacity=uL.checked?1:.35;pv.style.background=bg?`url(${bg}) center/cover`:lB.value;pv.style.color=lC.value;pT.textContent=lT.value;pS.textContent=lS.value;pB.style.background=lA.value;};
-const rd=(el,cb)=>el.onchange=e=>{let f=e.target.files[0];if(f){let r=new FileReader();r.onload=()=>{cb(r.result);up()};r.readAsDataURL(f)}};
-rd(fI,r=>ic=r);rd(fB,r=>bg=r);
-fH.onchange=e=>{let f=e.target.files[0];if(f){fn=f.name;let r=new FileReader();r.onload=()=>{base=r.result;st.textContent=f.name;st.style.color="#3fb950"};r.readAsText(f)}};
-function dl(){
-  let o=opt(),cd="window.eaglercraftXOpts="+JSON.stringify(o)+";",tl=E(t.value||"EaglercraftX");
-  let ld=uL.checked?`<div id="cl" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${lB.value}${bg?` url('${bg}') center/cover`:""};color:${lC.value};transition:opacity .4s"><b style="font-size:28px;text-shadow:0 2px 6px #000">${E(lT.value)}</b><span style="margin-top:6px;text-shadow:0 1px 4px #000">${E(lS.value)}</span><div style="width:240px;height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin-top:14px"><div style="width:100%;height:100%;background:${lA.value};animation:p 1.5s infinite"></div></div><style>@keyframes p{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}</style></div><script>(()=>{let i=setInterval(()=>{if(document.querySelector("canvas")){clearInterval(i);let e=document.getElementById("cl");if(e){e.style.opacity=0;setTimeout(()=>e.remove(),400)}}},250);setTimeout(()=>document.getElementById("cl")?.remove(),15e3)})()<\/script>`:"";
-  let out=base||`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${tl}</title><script src="classes.js"><\/script><script>onload=()=>{location.protocol==="file:"?alert("Host via HTTP"):(${cd}main())}<\/script></head><body style="margin:0;overflow:hidden" id="${E(o.container)}"></body></html>`;
+}
+function opt(){
+  const o={container:$("c").value||"game_frame",assetsURI:$("a").value||"assets.epk",localesURI:$("l").value||"lang/",worldsDB:$("w").value||"worlds",servers:sv,relays:rl,enableMobs:$("mobs").checked,enableDownloadOfflineButton:$("dlBtn").checked,allowUpdateSvc:$("upSvc").checked,allowUpdateDL:$("upDl").checked};
+  if($("j").value.trim())o.joinServer=$("j").value.trim();return o;
+}
+function up(){
+  $("pre").textContent="window.eaglercraftXOpts = "+JSON.stringify(opt(),null,2)+";";
+  $("pv").style.opacity=$("uL").checked?1:.35;$("pv").style.background=bg?`url(${bg}) center/cover`:$("lB").value;$("pv").style.color=$("lC").value;$("pT").textContent=$("lT").value;$("pS").textContent=$("lS").value;$("pB").style.background=$("lA").value;
+}
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.t==="s")sv[d.i][d.k]=e.target.value;if(d.t==="r")rl[d.i][d.k]=e.target.value;up();});
+document.addEventListener("change",e=>{const d=e.target.dataset;if(d.t==="s"&&e.target.type==="checkbox")sv[d.i][d.k]=e.target.checked;if(d.t==="r"&&e.target.type==="checkbox")rl[d.i][d.k]=e.target.checked;up();});
+document.addEventListener("click",e=>{const d=e.target.dataset;if(d.d==="s"){sv.splice(d.i,1);rn();}if(d.d==="r"){rl.splice(d.i,1);rn();}});
+$("addS").onclick=()=>{sv.push({name:"Server",addr:"wss://",hideAddr:false});rn();};
+$("addR").onclick=()=>{rl.push({addr:"wss://",comment:"Relay",primary:false});rn();};
+$("bL").onclick=()=>$("fH").click();
+$("bC").onclick=()=>navigator.clipboard.writeText($("pre").textContent);
+const rd=(el,cb)=>el.onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>{cb(r.result);up();};r.readAsDataURL(f);}};
+rd($("fI"),r=>ic=r);rd($("fB"),r=>bg=r);
+$("fH").onchange=e=>{const f=e.target.files[0];if(f){fn=f.name;const r=new FileReader();r.onload=()=>{base=r.result;$("st").textContent=f.name;$("st").style.color="#3fb950";};r.readAsText(f);}};
+$("bD").onclick=()=>{
+  const o=opt(),cd="window.eaglercraftXOpts="+JSON.stringify(o)+";",tl=E($("t").value||"EaglercraftX"),so="\x3Cscript>",sc="\x3C/script>",hc="\x3C/head>";
+  const ld=$("uL").checked?`<div id="cl" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${$("lB").value}${bg?` url('${bg}') center/cover`:""};color:${$("lC").value};transition:opacity .4s"><b style="font-size:28px">${E($("lT").value)}</b><span style="margin-top:6px">${E($("lS").value)}</span><div style="width:240px;height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden;margin-top:14px"><div style="width:100%;height:100%;background:${$("lA").value};animation:p 1.5s infinite"></div></div><style>@keyframes p{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}</style></div>${so}(()=>{let i=setInterval(()=>{if(document.querySelector("canvas")){clearInterval(i);let e=document.getElementById("cl");if(e){e.style.opacity=0;setTimeout(()=>e.remove(),400)}}},250);setTimeout(()=>document.getElementById("cl")?.remove(),15e3)})()${sc}`:"";
+  let out=base||`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${tl}</title><script src="classes.js">${sc}${so}onload=()=>{location.protocol==="file:"?alert("Host via HTTP"):(${cd}main())}${sc}</head><body style="margin:0;overflow:hidden" id="${E(o.container)}"></body></html>`;
   if(base){
     out=out.replace(/<title>[\s\S]*?<\/title>/i,`<title>${tl}</title>`);
-    if(ic)out=/<link[^>]*rel=["']?icon["']?[^>]*>/i.test(out)?out.replace(/<link[^>]*rel=["']?icon["']?[^>]*>/i,`<link rel="icon" href="${ic}">`):out.replace(/<\/head>/i,`<link rel="icon" href="${ic}"></head>`);
-    out=/window\.eaglercraftXOpts\s*=\s*\{[\s\S]*?\};/.test(out)?out.replace(/window\.eaglercraftXOpts\s*=\s*\{[\s\S]*?\};/,cd):out.replace(/<\/head>/i,`<script>${cd}<\/script></head>`);
-}else if(ic)out=out.replace(/</head>/i,<link rel="icon" href="${ic}"></head>);
-if(ld)out=/<body[^>]>/i.test(out)?out.replace(/(<body[^>]>)/i,"$1"+ld):out+ld;
-let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/html"}));a.download=fn;a.click();
-}
-rn();</script></body></html>
+    if(ic)out=/<link[^>]*rel=["']?icon["']?[^>]*>/i.test(out)?out.replace(/<link[^>]*rel=["']?icon["']?[^>]*>/i,`<link rel="icon" href="${ic}">`):out.replace(/<\/head>/i,`<link rel="icon" href="${ic}">`+hc);
+    out=/window\.eaglercraftXOpts\s*=\s*\{[\s\S]*?\};/.test(out)?out.replace(/window\.eaglercraftXOpts\s*=\s*\{[\s\S]*?\};/,cd):out.replace(/<\/head>/i,so+cd+sc+hc);
+  }else if(ic)out=out.replace(/<\/head>/i,`<link rel="icon" href="${ic}">`+hc);
+  if(ld)out=/<body[^>]*>/i.test(out)?out.replace(/(<body[^>]*>)/i,"$1"+ld):out+ld;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"text/html"}));a.download=fn;a.click();
+};
+rn();
+</script>
+</body>
+</html>
