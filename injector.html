@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><title>EaglerX JS Injector</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#121417;color:#e6edf3;font-size:13px}header,.c{background:#1b1f24;border:1px solid #2c323b;border-radius:6px;padding:10px;margin-bottom:10px}header{border-radius:0;border-width:0 0 1px;display:flex;justify-content:space-between;align-items:center;padding:8px 14px}.w{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;padding:0 14px;max-width:1200px;margin:auto}h2{margin:0 0 6px;font-size:13px;border-bottom:1px solid #2c323b;padding-bottom:4px}.f{margin-bottom:8px}label{display:block;font-size:11px;color:#8b949e;margin-bottom:3px}input[type=text],select,textarea{width:100%;background:#0d1117;border:1px solid #2c323b;color:#e6edf3;padding:6px;border-radius:4px;font-family:monospace;font-size:12px}textarea{height:240px;resize:vertical}button{background:#21262d;color:#e6edf3;border:1px solid #2c323b;padding:5px 10px;border-radius:4px;cursor:pointer}button.p{background:#3fb950;color:#000;border:0;font-weight:600}.item{display:flex;justify-content:space-between;align-items:center;background:#0d1117;border:1px solid #2c323b;padding:6px 8px;border-radius:4px;margin-bottom:5px}
+</style>
+</head>
+<body>
+<header>
+  <b>EaglerX JS Script Injector</b>
+  <div style="display:flex;gap:6px;align-items:center">
+    <input type="file" id="fH" accept=".html,.htm" hidden>
+    <button id="bL">1. Load Base .html</button>
+    <span id="st" style="font-size:11px;color:#8b949e">No .html loaded</span>
+    <button class="p" id="bD">2. Download Patched .html</button>
+  </div>
+</header>
+<div class="w">
+  <div>
+    <div class="c">
+      <h2>Add Custom JS Script</h2>
+      <div class="f"><label>Script Name</label><input type="text" id="sName" value="CustomHUD.js"></div>
+      <div class="f">
+        <label>Execution Timing</label>
+        <select id="sMode">
+          <option value="canvas">After Game Canvas Mounts (Best for UI/HUD overlays &amp; EaglerForge mods)</option>
+          <option value="load">On Window Load (Runs alongside main())</option>
+          <option value="head">Immediate in &lt;head&gt; (Runs before classes.js)</option>
+        </select>
+      </div>
+      <div class="f">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+          <label style="margin:0">JavaScript Code</label>
+          <div><input type="file" id="fJ" accept=".js,.txt" hidden><button id="bUpJ" style="padding:2px 6px;font-size:11px">Upload .js File</button></div>
+        </div>
+        <textarea id="sCode">// Example: Custom FPS / Watermark overlay
+const tag = document.createElement("div");
+tag.textContent = "Custom Client v1.0";
+tag.style.cssText = "position:fixed;top:8px;left:8px;color:#3fb950;font:bold 14px monospace;z-index:9999;pointer-events:none;text-shadow:1px 1px 2px #000";
+document.body.appendChild(tag);</textarea>
+      </div>
+      <button class="p" id="bAdd">+ Add Script to Queue</button>
+    </div>
+  </div>
+  <div>
+    <div class="c" style="position:sticky;top:10px">
+      <h2>Queued Scripts (<span id="cnt">0</span>)</h2>
+      <div id="qList" style="min-height:120px;margin-bottom:10px"></div>
+      <p style="font-size:11px;color:#8b949e;margin:0">
+        Scripts are safely wrapped so syntax errors in one mod won't crash the client boot sequence.
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let base=null,fn="index.html",scripts=[];
+
+function rn(){
+  $("cnt").textContent=scripts.length;
+  $("qList").innerHTML=scripts.length?scripts.map((s,i)=>`<div class="item"><div><b>${E(s.name)}</b> <span style="font-size:11px;color:#8b949e">[${s.mode}]</span></div><button style="color:#f85149" data-del="${i}">Remove</button></div>`).join(""):`<div style="color:#8b949e;font-size:12px">No scripts added yet.</div>`;
+}
+
+document.addEventListener("click",e=>{if(e.target.dataset.del!==undefined){scripts.splice(e.target.dataset.del,1);rn();}});
+$("bL").onclick=()=>$("fH").click();
+$("bUpJ").onclick=()=>$("fJ").click();
+
+$("fH").onchange=e=>{const f=e.target.files[0];if(f){fn=f.name;const r=new FileReader();r.onload=()=>{base=r.result;$("st").textContent=f.name;$("st").style.color="#3fb950";};r.readAsText(f);}};
+$("fJ").onchange=e=>{const f=e.target.files[0];if(f){$("sName").value=f.name;const r=new FileReader();r.onload=()=>$("sCode").value=r.result;r.readAsText(f);}};
+
+$("bAdd").onclick=()=>{
+  const code=$("sCode").value.trim();
+  if(!code)return alert("Enter or upload some JS code first.");
+  scripts.push({name:$("sName").value.trim()||"script.js",mode:$("sMode").value,code});
+  rn();
+};
+
+$("bD").onclick=()=>{
+  if(!base)return alert("Load a base Eaglercraft .html file first!");
+  if(!scripts.length)return alert("Add at least one script to the queue.");
+  let headJs="",bodyJs="";
+  scripts.forEach(s=>{
+    const safe=s.code.replace(/<\/script>/gi,"<\\/script>");
+    const wrapped=`try{\n${safe}\n}catch(e){console.error("[${s.name}]",e);}`;
+    if(s.mode==="head")headJs+=`\n<script>/* ${s.name} */\n${wrapped}\n<\/script>`;
+    else if(s.mode==="load")bodyJs+=`\n<script>window.addEventListener("load",()=>{\n${wrapped}\n});<\/script>`;
+    else bodyJs+=`\n<script>(()=>{const t=setInterval(()=>{if(document.querySelector("canvas")){clearInterval(t);\n${wrapped}\n}},300);})();<\/script>`;
+  });
+  let out=base;
+  if(headJs)out=/<\/head>/i.test(out)?out.replace(/<\/head>/i,headJs+"\n</head>"):headJs+out;
+  if(bodyJs)out=/<\/body>/i.test(out)?out.replace(/<\/body>/i,bodyJs+"\n</body>"):out+bodyJs;
+  const el=document.createElement("a");
+  el.href="data:text/html;charset=utf-8,"+encodeURIComponent(out);
+  el.download=fn.replace(/(\.html?)$/i,"-modded$1");
+  el.click();
+};
+rn();
+</script>
+</body>
+</html>
